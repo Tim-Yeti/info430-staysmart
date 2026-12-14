@@ -1,56 +1,37 @@
-# Your app on real data
+# StaySmart
 
-Build a working web app on 5,500 real Airbnb listings (photos, prices, reviews, neighborhoods).
-You bring the idea. An AI agent writes the code. Everything runs in your browser: nothing to install, no VPN.
+**Find your stay. Stay within budget.** A destination search for budget-conscious travelers, built on real Airbnb listings with MongoDB Atlas.
 
-## What you turn in
+**Screenshot:** pending a browser capture of the integrated app.
+**Demo video:** pending team recording (3–5 minutes, all three members speak).
+**Status:** Phase 1 foundation. Budget Planner and Saved Listings are clearly labeled placeholders, not completed features.
 
-| | Who | Due | What |
-|---|---|---|---|
-| **Check-in: First win** (1 pt) | each student | Tuesday, December 8, 11:59 pm | a screenshot of your page showing real listings |
-| **Milestone 5** (10 pts) | one per team | Wednesday, December 16, 11:59 pm | a 3 to 5 minute video (every member speaks) + your public repository link |
+## Run locally or in Codespaces
 
-The video shows: the base app (2 pts), your user and two features (3 pts), your database challenge (3 pts), and building with AI: one prompt that worked, one thing the AI got wrong, how you caught it (2 pts). Full rubric on Canvas.
+Requires Node.js 22 or newer. The professor's Codespaces configuration is retained.
 
-## Step 1 (today, on your own): the base app
+1. Clone this repository and run `npm ci`.
+2. Copy `.env.example` to `.env`. Replace `PASSWORD` with the course **MongoDB Milestone 5 password** from Canvas. For special characters, URL-encode the password portion. Never commit the resulting file.
+3. Set `TEAM=team09`. Retain `MONGODB_DB=sample_airbnb` and `APP_DB=info430_apps`.
+4. Run `npm run check` to check the connection, then `npm start`.
+5. Open the link printed by the server (locally, http://localhost:3000). Search for `Porto` or `Montreal`.
 
-You do three things. The AI agent does the rest.
+Each teammate needs their own ignored `.env`, including in Codespaces. No database credentials belong in GitHub issues, screenshots, videos, or frontend JavaScript. MongoDB Atlas works without UW VPN. The starter's SQL settings and checker remain available, but this app's Airbnb search uses MongoDB only.
 
-**1. Open it.** Click **[Open in a codespace](https://codespaces.new/billhowe/ship-it-by-noon)**, then **Create codespace**.
-*What's happening:* GitHub starts a computer for you in the cloud and shows it as VS Code in a browser tab. Node, the database driver and Copilot are already installed, so nothing goes on your laptop.
-**You should see:** VS Code in a browser tab, with a box that says "Chat with Copilot". (Close any other pop-ups.) Tip: in that box, set the permissions picker to **Allow all** so the agent doesn't stop to ask before every command.
+## Current foundation
 
-**2. Ask the agent to set up and build.** Paste this into the Copilot chat box and press Enter:
+- City, neighborhood and country search; 24 listing cards per page with pagination.
+- Real listing pictures, names, recorded nightly amounts, room types and ratings out of 100.
+- Loading, empty, connection error and missing image states; responsive layout and keyboard navigation.
+- Separate modules and navigation placeholders for the two planned features.
+- Read-only queries against the course listings. No new collections, writes or indexes in Phase 1.
 
-> Set up this project for me: ask me for the class password and put it in .env, set TEAM to my team (ask me), and run npm run check to make sure you can reach the database. Then look at a few real documents in sample_airbnb.listingsAndReviews and build my first page: a search box for city or neighborhood, showing the matching listings as cards with photo, name, price per night and rating. Start the app and tell me how to open it.
+The course collection contains 5,555 historical records. Prices are local listing currency amounts, not a common USD currency; taxes, fees and current availability are not represented. Future budget filtering must define its destination/currency rules before comparing amounts across countries.
 
-*What's happening:* Copilot works as an agent: it reads the files here, writes new ones and runs commands, following the rules in `AGENTS.md`. The password goes in `.env`, which never goes to GitHub. The app it builds has three parts: a web page, a small server that runs the database queries, and the class MongoDB with 5,500 Airbnb listings.
-**You should see:** the agent asking for the password (it's on the Canvas Course Schedule page), then saying it connected, then new files appearing on the left. Approve what it asks to do.
+## Team development
 
-**3. Open your app.** The agent gives you a link ending in `.app.github.dev`. Open it in a regular browser tab (not VS Code's preview pane). No link? Ask the agent "give me the https link to my app".
-**You should see:** your own search page; search "Porto" and real listings appear. **Screenshot it: that's today's Check-in.**
+See [ownership and API contracts](docs/TEAM.md), [test evidence](docs/TESTING.md), [AI prompt log](PROMPTS.md), and the [original starter instructions](docs/STARTER.md). Run `npm test` for focused validation tests. Database checks require network access and a configured `.env`.
 
-**Then, on your own:** scout ideas for your team. Pick a user for an app on these listings, write 3 rules for that user in plain English (what counts as "cheap", "popular", "available"?), and ask the agent to build one feature for them.
+## Milestone 5 remaining work
 
-**Later, as a team:** one person asks the agent "publish this project to a new public repository on my GitHub and add my teammates as collaborators". That repository is your team project and your portfolio piece.
-
-Stuck anywhere? Tell the agent exactly what you see and ask what to do.
-
-## Step 2: pick your user, add two features
-
-Decide who your app is for, then ask the agent for two features that person would want. At least one must **save** something.
-Ideas: a budget traveler (price filters, a saved trip list), a host (compare my price to similar places), a reporter (which neighborhoods have the most listings), a group trip planner (vote on places).
-
-## Step 3: one database challenge
-
-Pick one and show it working:
-- **Fast search.** Add an index that your search uses. Show documents examined before and after (Atlas or `explain()`).
-- **No double booking.** Let users book nights. Two people booking the same night at the same time must not both succeed.
-- **A dashboard.** A chart page fed by an aggregation pipeline the database runs (not a loop in JavaScript).
-
-## Tips
-
-- One feature at a time. When something breaks, paste the error into the chat.
-- When a number looks wrong, ask the agent which query produced it, then check it yourself.
-- Commit and sync often, so teammates get your work and you get theirs. Split work by feature.
-- Replace this README's top with your app's name, a one-line pitch, a screenshot, and your video link. That's your portfolio page.
+Tim: Trip Budget Planner, integration, screenshot and final video assembly. Emma: MongoDB-backed Saved Listings, functional testing, final README and AI reflection. Daniel: team-owned collection copy, search index, genuine before/after execution statistics. Record only actual results and actual AI errors. Submit the public repository and publicly viewable video links by December 16, 2026, 11:59 PM Seattle time.
