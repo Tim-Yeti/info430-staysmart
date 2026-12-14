@@ -14,3 +14,12 @@ Actions: Read starter instructions and inspected real MongoDB documents before i
 ## Future team entries
 
 Append each request, the resulting change, actual test evidence, and any actual AI mistake plus how it was detected. Choose a genuine app-development error for the final video; do not invent one or claim a pending test passed.
+
+
+## 2026-12-13 — Tim: complete my app-building part
+
+Prompt: “那请你继续完成我的part of building这个app吧”; follow-up: “然后网站整体弄的漂亮，高级一点。我不想看着和大家做的一样”.
+
+Implemented Trip Budget Planner with database-side filtering, exact cents rounding, destination-specific currency, minimum-night eligibility and per-card trip estimates. Redesigned the UI as an editorial travel site with paper/pine/terracotta colors, real listing photo, travel-stamp composition and responsive forms. Left Emma’s Saved Listings and Daniel’s index work unimplemented. Read real destination groups before defining supported destinations. Validated actual API results and browser behavior; see docs/TESTING.md.
+
+Actual testing mistake: the AI test initially expected a 0.01 total budget for 5 nights to return 200, but server validation correctly returned 400 because this cannot allow even one cent per night. Updated the empty-result test to 0.05 and separately verified the invalid input. This is a test-expectation error, not a fabricated app bug.

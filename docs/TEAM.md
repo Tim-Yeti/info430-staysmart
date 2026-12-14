@@ -4,11 +4,11 @@
 
 | Owner | Main files | Work remaining |
 |---|---|---|
-| Tim | public/index.html, public/styles.css, public/app.js, public/features/budget.js | Budget Planner, UI and integration |
+| Tim | public/index.html, public/styles.css, public/app.js, public/features/budget.js | Budget Planner and UI complete; final team integration pending |
 | Emma | public/features/saved.js; future routes/saved.js | Saved Listings and README/testing |
 | Daniel | lib/db.js, lib/listings.js; future scripts/index-challenge.js | MongoDB persistence support and index evidence |
 
-Coordinate before editing shared files. Use feature branches and small commits; pull before starting. Never force-push shared work. The modules in public/features currently export placeholder copy only. Replace them with feature behavior and coordinate the small app.js integration with Tim.
+Coordinate before editing shared files. Use feature branches and small commits; pull before starting. Never force-push shared work. Budget Planner is implemented in public/features/budget.js via initBudget({card}). Saved Listings still exports placeholder copy; coordinate its small app.js integration with Tim. The shared card(stay, plan) renderer supports ordinary and budget cards.
 
 ## Existing API
 
@@ -18,9 +18,11 @@ Returns `{ listings: [{ id, name, location, price, image, rating, roomType, mini
 
 Search builds an escaped, case-insensitive literal substring `$or` over address.market, suburb, government_area, country and street. It projects only card fields, sorts by `_id`, skips previous pages, and requests 25 rows to determine whether another page exists. It does not load reviews. An unanchored substring query will not automatically become selective after adding an ordinary index: Daniel must coordinate a changed query (for example exact destination equality and a nightly price range) with Tim and verify the actual app query with explain. Do not claim an index is used without evidence.
 
-## Planned interfaces — not implemented
+## Budget API and remaining Saved Listings interface
 
-Budget: Tim defines destination/currency handling and adds validated maximum nightly price filtering on the server, using Decimal128 comparisons. Client and server must both validate budget and nights; do not imply taxes or fees are included.
+Budget is implemented: `GET /api/destinations` supplies supported market/country/currency selections. `GET /api/listings?market=Porto&budget=500&nights=5&page=1` returns the existing card DTOs plus `plan: {market,currency,totalBudget,nights,maxNightly}`. lib/budget.js validates a positive budget (at most two decimals, at most 1,000,000) and 1–365 whole nights. It calculates cents with integer arithmetic and rounds the nightly cap down. The MongoDB filter uses exact market/country equality and a Decimal128 price range, plus `$expr` / `$convert` for the dataset’s string minimum_nights field. Invalid or missing minimum_nights values are excluded. Client validation supplements server validation. Taxes/fees and availability are excluded. Daniel must retain minimum_nights and address.country_code in any projected team copy.
+
+For the fast-search challenge, the budget query now provides exact destination equality plus price range in the actual UI. Daniel should use lib/budget.js to build the same filter and measure the winning plan and documents examined. Test indexes on the team copy only; no index has been created here.
 
 Saved: Emma and Daniel add `GET /api/saved`, `POST /api/saved` with `{ listingId }`, and `DELETE /api/saved/:listingId`. Establish a server-validated per-browser identity (for example an HTTP-only cookie), not a shared global favorites list. Store only in `info430_apps.team09_saved`; do not modify listings. Do not accept arbitrary collection names from clients. Define authentication limits honestly: an anonymous browser identity is not a secure user account. Return safe listing DTOs compatible with the existing cards.
 
