@@ -23,3 +23,11 @@ Prompt: “那请你继续完成我的part of building这个app吧”; follow-up
 Implemented Trip Budget Planner with database-side filtering, exact cents rounding, destination-specific currency, minimum-night eligibility and per-card trip estimates. Redesigned the UI as an editorial travel site with paper/pine/terracotta colors, real listing photo, travel-stamp composition and responsive forms. Left Emma’s Saved Listings and Daniel’s index work unimplemented. Read real destination groups before defining supported destinations. Validated actual API results and browser behavior; see docs/TESTING.md.
 
 Actual testing mistake: the AI test initially expected a 0.01 total budget for 5 nights to return 200, but server validation correctly returned 400 because this cannot allow even one cent per night. Updated the empty-result test to 0.05 and separately verified the invalid input. This is a test-expectation error, not a fabricated app bug.
+
+## 2026-12-16 — Team09: create and verify the team-owned index
+
+Prompt: “Please create scripts/createIndex.js to safely create idx_market_country_id on info430_apps.team09_listings with address.market, address.country_code, and _id ascending; run both index scripts and the available tests without modifying sample_airbnb or .env.” Added an idempotent index script, made the comparison script load .env and target only the team collection, and verified both scripts plus all four tests.
+
+## 2026-12-16 — Team09: reproduce index comparison experiment
+
+Prompt: “Correct scripts/compareIndexes.js to reproduce the Porto/PT query with Decimal128 price bounds 0–100 inclusive, `_id` sort, limit 25, hinted `_id_` and `idx_market_country_id`, and an unhinted automatic-plan run; print document/key counts, results, and winning index without changing indexes or .env.” Updated and ran the script; the hinted runs examined 364 and 28 documents respectively, and the automatic plan chose `idx_market_country_id` and examined 28.

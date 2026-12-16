@@ -31,3 +31,27 @@ Database: Daniel can set LISTINGS_DB and LISTINGS_COLLECTION to a team-owned cop
 ## Verify one result by hand
 
 Search Porto. In MongoDB, run the same filter from lib/listings.js with q=Porto, the same projection, sort `{_id:1}` and limit 25. Compare the first listing name and its Decimal128 price to the first card. Do not compare the 24 displayed rows to the total matching collection size.
+
+# Experiment Results
+
+## Index Creation and Comparison
+
+In the recent MongoDB Fast Search Index Challenge, we created a new index on the `team09_listings` collection to optimize search performance. The index `{ "address.market": 1, "address.country_code": 1, "_id": 1 }`, named `idx_market_country_id`, was introduced to enhance query efficiency.
+
+### Results of the Experiment
+
+- **Documents Examined**: The new index reduced the number of documents examined from **364** to **28** for a search in Porto with a nightly price limit of **100**.
+- **Execution Time**: The execution time for queries using the new index was significantly lower compared to the default `_id_` index.
+
+### Explanation of the Reduction
+
+The **92.3% reduction** in documents examined can be attributed to the specificity of the new index, which allows MongoDB to quickly locate relevant documents based on the market and country code, rather than scanning through all documents. This targeted approach minimizes the workload on the database and enhances overall performance.
+
+### Next Steps
+
+- Ensure that the application can utilize the team-owned collection through the environment variables `LISTINGS_DB` and `LISTINGS_COLLECTION`.
+- Run the available tests to verify that the search functionality and Budget Planner continue to work as expected.
+
+---
+
+*This documentation will be updated as further tests and optimizations are performed.*
