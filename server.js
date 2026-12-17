@@ -7,6 +7,7 @@ const { destinations, budgetPlan, budgetFilter } = require('./lib/budget');
 const app = express();
 app.disable('x-powered-by');
 app.use((_req, res, next) => { res.set('X-Content-Type-Options', 'nosniff'); res.set('Referrer-Policy', 'no-referrer'); next(); });
+app.use('/api/saved', require('./routes/saved'));
 app.get('/api/destinations', (_req, res) => res.json({ destinations }));
 app.get('/api/listings', async (req, res) => {
   let filter, plan;

@@ -50,3 +50,31 @@ Browser verified the actual planner form, 500 EUR / 5-night result cards, and 10
 An initial test incorrectly expected a total budget of 0.01 for 5 nights to succeed; the server correctly rejected it because the rounded nightly cap would be zero. The test was corrected to use 0.05 for the valid empty-result case, and the invalid case was verified separately. No failing checks were counted as passes.
 
 Remaining integration checks: Emma’s Saved Listings, Daniel’s team copy and index evidence, and end-to-end regression after both merge. No course records were written and no index was created.
+
+# Final integration — December 17, 2026
+
+## GitHub review
+
+Fetched origin and inspected Daniel’s PR #1 / commit 80735ac. It added index creation/comparison scripts and documentation; it had not yet been integrated into main. Fast-forwarded it locally before implementing the remaining feature. Saved Listings had remained a placeholder.
+
+## Real database and index evidence
+
+Source and team copy both contain 5,555 records. Confirmed the team copy has card fields, minimum_nights and country code. Existing indexes include _id_, idx_market_country_price and idx_market_country_id. No index was created or dropped during integration.
+
+Updated compareIndexes.js to import the same budget filter/projection as the app. Real results: natural scan 5,555 documents examined; _id_ baseline 397; Daniel index 29; automatic plan 29. Each returned the same 25 ordered IDs. Automatic winning index: idx_market_country_id. Full sanitized output is docs/index-results.json. The old 364/28 figures omitted the minimum-night condition and therefore did not describe the complete current app query.
+
+## Real MongoDB/HTTP test
+
+`npm run test:integration` passed: base Porto search, exact budget cap 33.33, returned minimum-night eligibility, save/read directly in MongoDB, four concurrent saves produce one saved ID, a different cookie sees an empty list, operator-shaped ID rejected (400), nonexistent listing rejected (404), missing mutation header rejected (403), malformed JSON rejected (400), remove returns empty list. Only the generated test identity’s document was deleted afterward; shared listings and other shortlists were untouched.
+
+`npm test`: all 4 unit tests passed.
+
+## Browser flow
+
+Saved Ribeira Charming Duplex from the real Search results; opened Saved Listings; reloaded the page and observed the same listing still present with 1 saved stay. Removed it and observed the designed empty state. Then ran Porto 500/5 in Budget Planner, saved the result there, and reopened Saved Listings. The browser flow makes actual HTTP requests to MongoDB, not localStorage mocks. A sample favorite is retained for the browser demo.
+
+Saved-page screenshot: docs/images/staysmart-saved.jpg. At a 390px responsive viewport, document width was 390px (no horizontal overflow); viewport reset afterward. Existing historical image URLs may fail, in which case the fallback remains available.
+
+## Remaining non-app deliverables
+
+Video recording/upload, video URL in README, shared-link access check and Canvas submission. No video completion, instructor exception or submission is claimed.

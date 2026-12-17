@@ -31,3 +31,11 @@ Prompt: “Please create scripts/createIndex.js to safely create idx_market_coun
 ## 2026-12-16 — Team09: reproduce index comparison experiment
 
 Prompt: “Correct scripts/compareIndexes.js to reproduce the Porto/PT query with Decimal128 price bounds 0–100 inclusive, `_id` sort, limit 25, hinted `_id_` and `idx_market_country_id`, and an unhinted automatic-plan run; print document/key counts, results, and winning index without changing indexes or .env.” Updated and ran the script; the hinted runs examined 364 and 28 documents respectively, and the automatic plan chose `idx_market_country_id` and examined 28.
+
+## 2026-12-17 — Tim: inspect team progress and complete remaining app
+
+Prompt: “你可以检查一下GitHub，看一下我们还剩什么部分，我们帮 Emma接着做”; followed by “请你尽可能地完成我们的这个app。请尽快。然后录视频的部分到时候再说”.
+
+Inspected main, Daniel’s index branch and PR #1. Incorporated commit 80735ac, implemented server-backed anonymous Saved Listings with repeat-save protection and cookie isolation, integrated shared Save buttons into Search and Budget Planner, pointed runtime defaults at the existing team collection, aligned index evidence with the actual app query, and completed integration tests, browser refresh/removal verification, README and current API documentation. Did not record or claim a completed video.
+
+Actual AI-related integration correction: the generated index experiment omitted the app’s minimum-night filter. Comparing it with server.js/lib/budget.js caught the mismatch: the old 364/28 counts were for a different query. The corrected script imports the actual budget filter and projection, returning identical IDs across all strategies; current work counts are 397/29 versus _id_, or 5,555/29 versus forced collection scan. This is suitable for explaining how we checked AI-generated database evidence; it is not a claim that the index itself was broken.

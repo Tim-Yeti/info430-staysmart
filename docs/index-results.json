@@ -1,0 +1,82 @@
+{
+  "capturedAt": "2026-12-17T02:49:22.690Z",
+  "namespace": "info430_apps.team09_listings",
+  "query": {
+    "market": "Porto",
+    "totalBudget": 500,
+    "nights": 5,
+    "maxNightly": 100,
+    "country": "PT",
+    "minimumNightsFilter": true,
+    "sort": {
+      "_id": 1
+    },
+    "limit": 25,
+    "projection": "Same projection as /api/listings; frontend displays first 24 and uses row 25 for pagination."
+  },
+  "note": "Baseline bypasses existing indexes to reproduce collection-scan work; no index was dropped. This is not a literal measurement taken before index creation. Execution time is not used as evidence.",
+  "indexes": [
+    {
+      "name": "_id_",
+      "key": {
+        "_id": 1
+      }
+    },
+    {
+      "name": "idx_market_country_price",
+      "key": {
+        "address.market": 1,
+        "address.country_code": 1,
+        "price": 1
+      }
+    },
+    {
+      "name": "idx_market_country_id",
+      "key": {
+        "address.market": 1,
+        "address.country_code": 1,
+        "_id": 1
+      }
+    }
+  ],
+  "rows": [
+    {
+      "label": "Collection scan baseline (index bypassed)",
+      "docsExamined": 5555,
+      "keysExamined": 0,
+      "returned": 25,
+      "winningIndexes": [],
+      "sameResults": true
+    },
+    {
+      "label": "Default _id_ index baseline",
+      "docsExamined": 397,
+      "keysExamined": 397,
+      "returned": 25,
+      "winningIndexes": [
+        "_id_"
+      ],
+      "sameResults": true
+    },
+    {
+      "label": "Daniel’s destination index",
+      "docsExamined": 29,
+      "keysExamined": 29,
+      "returned": 25,
+      "winningIndexes": [
+        "idx_market_country_id"
+      ],
+      "sameResults": true
+    },
+    {
+      "label": "Automatic app query (no hint)",
+      "docsExamined": 29,
+      "keysExamined": 29,
+      "returned": 25,
+      "winningIndexes": [
+        "idx_market_country_id"
+      ],
+      "sameResults": true
+    }
+  ]
+}
