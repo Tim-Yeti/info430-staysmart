@@ -72,3 +72,8 @@ Actual AI-related integration correction: the generated index experiment omitted
 Request summary (English translation): Explain how the Building with AI section meets the assignment, translate the Chinese prompt entries into English, and make the documented example clear and meaningful for the video.
 
 Translated the request entries, labeled translations and excerpts, and added a concise video summary of a successful prompt, the actual query mismatch, how it was detected, and the verified correction. Application code and database results were unchanged.
+
+
+## 2026-12-17 — Tim: add the final demo video
+
+Tim supplied the completed Google Drive video link. Added it near the top of README and replaced the recording placeholder with the final access/submission checklist. Public playback, duration and video contents were not independently verified.

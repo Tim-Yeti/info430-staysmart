@@ -4,7 +4,7 @@
 
 ![StaySmart home](docs/images/staysmart-home.jpg)
 
-**Demo video:** Pending team recording and upload. Add the viewable-by-link video URL here before final submission.
+**Demo video:** [Watch the StaySmart demo](https://drive.google.com/file/d/1k9LCT0ZeuEDlo8yvhcYQWQWaP6E3Jjl0/view?usp=sharing).
 
 **Team09:** Tim, Emma, Daniel — UW INFO 430, Milestone 5.
 
@@ -67,4 +67,4 @@ See [team interfaces](docs/TEAM.md), [actual test evidence](docs/TESTING.md), an
 
 ## Remaining submission work
 
-The app and database integration are complete. Record/upload the 3–5 minute team demo, add its link at the top of this README, verify anyone with the link can view it, and submit that video URL plus this public repository URL. Instructor approval is needed for any exception to the stated requirement that every member speaks; no exception has been assumed here.
+The app and database integration are complete, and the team has supplied the final video link above. Before submission, verify that the video plays without sign-in, meets the 3–5 minute requirement, and includes every team member speaking. Submit the video URL and this public repository URL to Canvas.
